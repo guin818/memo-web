@@ -25,15 +25,18 @@ npm start              # http://localhost:3000
   `/docs` 만 서빙할 수 있어서 이 이름을 쓴다.
 
 ## 배포
-이 앱은 **Node 서버가 필요**합니다. GitHub Pages 는 정적 호스팅이라
-`server.js` 를 실행하지 못하고, `/api/memos` 요청이 404(GET) · 405(POST/PUT/DELETE)
-로 떨어집니다. 화면만 뜨고 메모는 저장되지 않습니다.
+이 앱은 **Node 서버가 필요**합니다. GitHub Pages 는 정적 호스팅이라 `server.js` 를
+실행하지 못하고, `/api/memos` 가 404(GET) · 405(POST/PUT/DELETE) 로 떨어집니다.
+화면만 뜨고 메모는 저장되지 않습니다.
 
-Render 블루프린트(`render.yaml`)가 들어 있습니다.
+### Vercel (현재 사용)
+- `api/[...path].js` — 서버리스 함수. `/api/...` 전부를 받아 Express `app` 에 넘긴다.
+- `vercel.json` 의 `outputDirectory: "docs"` — 화면 파일은 버셀이 정적으로 서빙한다.
+- `server.js` 는 `VERCEL` 환경변수가 있으면 `listen()` 을 건너뛰고 `app` 을 export 한다.
 
-1. render.com 에 GitHub 계정으로 로그인
-2. **New → Blueprint** 에서 이 레포 선택
-3. `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` 입력 (`sync: false` 라 저장소엔 안 들어감)
-4. 배포 후 `https://<이름>.onrender.com` 에서 동작 확인
+버셀 대시보드 → Settings → Environment Variables 에 `TURSO_DATABASE_URL`,
+`TURSO_AUTH_TOKEN` 을 넣어야 합니다. 값이 없으면 함수가 뜨자마자 죽습니다.
 
-`PORT` 는 호스팅이 주는 값을 `server.js` 가 그대로 씁니다.
+### Render (대안)
+`render.yaml` 블루프린트가 들어 있습니다. 코드를 고치지 않고 그대로 돌리는 방식이며,
+무료 플랜은 15분 유휴 후 잠듭니다.

@@ -109,5 +109,11 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: "서버 오류가 발생했습니다." });
 });
 
-const port = Number(process.env.PORT) || 3000;
-app.listen(port, () => console.log(`메모 앱 실행 중: http://localhost:${port}`));
+// Vercel 에서는 서버리스 함수(api/[...path].js)가 이 app 을 직접 호출한다.
+// 그 환경에선 포트를 열면 안 되므로 listen 을 건너뛴다.
+if (!process.env.VERCEL) {
+  const port = Number(process.env.PORT) || 3000;
+  app.listen(port, () => console.log(`메모 앱 실행 중: http://localhost:${port}`));
+}
+
+export default app;
