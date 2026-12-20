@@ -31,7 +31,12 @@ npm start              # http://localhost:3000
 
 ### Vercel (현재 사용)
 - `api/[...path].js` — 서버리스 함수. `/api/...` 전부를 받아 Express `app` 에 넘긴다.
-- `vercel.json` 의 `outputDirectory: "docs"` — 화면 파일은 버셀이 정적으로 서빙한다.
+- `vercel.json`:
+  - `outputDirectory: "docs"` — 화면 파일은 버셀이 정적으로 서빙한다.
+  - `framework: null` (= Other) — **반드시 필요하다.** 이게 없으면 버셀이 Express
+    프리셋으로 자동 감지해 entrypoint 를 직접 찾는데, `docs/app.js` 를 집고는
+    거기에 express import 가 없어서 `No entrypoint found which imports express` 로
+    빌드가 깨진다.
 - `server.js` 는 `VERCEL` 환경변수가 있으면 `listen()` 을 건너뛰고 `app` 을 export 한다.
 
 버셀 대시보드 → Settings → Environment Variables 에 `TURSO_DATABASE_URL`,
