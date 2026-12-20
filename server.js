@@ -45,7 +45,7 @@ function parseId(req, res) {
 
 const app = express();
 app.use(express.json({ limit: "1mb" }));
-app.use(express.static("public"));
+app.use(express.static("docs"));
 
 // 목록 (고정된 메모가 먼저)
 app.get("/api/memos", async (_req, res) => {
