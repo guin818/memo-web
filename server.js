@@ -1,8 +1,15 @@
 import express from "express";
 import { createClient } from "@libsql/client";
 
-if (!process.env.TURSO_DATABASE_URL) {
-  console.error("TURSO_DATABASE_URL 이 설정되지 않았습니다. .env.example 을 참고해 .env 를 만드세요.");
+const missing = ["TURSO_DATABASE_URL", "TURSO_AUTH_TOKEN"].filter((k) => !process.env[k]);
+if (missing.length) {
+  const msg =
+    `환경변수 ${missing.join(", ")} 가 없습니다. ` +
+    `로컬이면 .env.example 을 참고해 .env 를 만들고, ` +
+    `버셀이면 Settings > Environment Variables 에 넣으세요.`;
+  // 서버리스에서 process.exit 을 하면 이유 없이 500 만 뜬다. 던져야 로그에 남는다.
+  if (process.env.VERCEL) throw new Error(msg);
+  console.error(msg);
   process.exit(1);
 }
 
