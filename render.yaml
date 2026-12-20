@@ -1,0 +1,16 @@
+# Render 블루프린트: 이 레포를 Node 웹 서비스로 배포한다.
+# TURSO_* 값은 sync:false 라서 저장소에 안 들어가고 Render 대시보드에서 입력한다.
+services:
+  - type: web
+    name: memo-web
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/memos
+    envVars:
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
